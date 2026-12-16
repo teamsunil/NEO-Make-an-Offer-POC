@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEO® – Make an Offer · Clickable POC</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:General_Sans_Variable;font-weight:200 900;font-display:swap;src:url("https://neoairguns.co.uk/wp-content/themes/luminate/assets/fonts/GeneralSans/GeneralSans-Variable.woff2") format("woff2")}
+:root{--site-font:General_Sans_Variable,"General Sans",system-ui,sans-serif;--ink:#000;--hdr:#060604;--btn:#242a2e;--wp:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--site-font);color:#000;background:#fff;font-size:16px}
+a{color:inherit}
+button{font-family:inherit}
+.hidden{display:none!important}
+
+/* ---------- POC navigator (not part of site) ---------- */
+#poc{position:sticky;top:0;z-index:1500;background:#1b1530;color:#fff;font-family:var(--wp);font-size:13px;display:flex;align-items:center;gap:6px;padding:7px 12px;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#poc .tag{background:#ffcc00;color:#000;font-weight:700;border-radius:3px;padding:2px 7px;margin-right:6px;letter-spacing:.5px}
+#poc .grp{display:flex;gap:4px;align-items:center;padding-right:8px;margin-right:4px;border-right:1px solid #3d3560}
+#poc .grp:last-child{border-right:0}
+#poc .lbl{color:#a99fd6;font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-right:2px}
+#poc button{background:#2e2650;border:1px solid #4a4080;color:#fff;border-radius:4px;padding:4px 9px;cursor:pointer;font-size:12.5px;font-family:var(--wp);position:relative}
+#poc button:hover{background:#40366e}
+#poc button.on{background:#ffcc00;color:#000;border-color:#ffcc00}
+#poc .dot{position:absolute;top:-6px;right:-6px;background:#d63638;color:#fff;border-radius:9px;font-size:10px;min-width:17px;height:17px;line-height:17px;text-align:center;padding:0 4px}
+#poc .clock{margin-left:auto;color:#cfc8ee;font-variant-numeric:tabular-nums}
+
+/* ---------- Storefront (mirrors neoairguns.co.uk) ---------- */
+.site-hdr{background:var(--hdr);color:#fff}
+.site-hdr .in{max-width:1280px;margin:0 auto;height:128px;display:flex;align-items:center;padding:26px 24px;gap:34px}
+.site-hdr .logo img{width:130px;height:76px;display:block;cursor:pointer}
+.site-hdr nav{display:flex;gap:30px}
+.site-hdr nav a{text-decoration:none;font-weight:500;font-size:16px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.site-hdr nav svg{stroke:#fff}
+.site-hdr .search{position:relative}
+.site-hdr .search input{width:260px;height:48px;border-radius:24px;border:1px solid #fff;background:transparent;color:#fff;padding:10px 20px 10px 48px;font:inherit}
+.site-hdr .search input::placeholder{color:#fff;opacity:.85}
+.site-hdr .search span{position:absolute;left:18px;top:13px}
+.site-hdr .cart{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:pointer}
+.site-hdr .cart .pill{border:1px solid #fff;border-radius:20px;padding:6px 14px;font-size:14px;font-weight:500}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.crumbs{font-size:14px;margin:26px 0 20px;color:#000}
+.crumbs a{text-decoration:none;cursor:pointer}
+.cat-hero{padding:70px 0 50px}
+.cat-hero h1{font-size:52px;font-weight:400;margin:0}
+.shop{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-bottom:80px}
+.shop aside h3{font-size:18px;font-weight:500;margin:0 0 14px}
+.shop aside label{display:flex;gap:8px;font-size:15px;margin-bottom:9px;align-items:center}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:15px}
+.toolbar select{border:1px solid #000;border-radius:24px;padding:10px 18px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 34px}
+.card{display:flex;flex-direction:column;text-align:center}
+.card .img{height:170px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.card .img img{max-width:100%;max-height:170px;object-fit:contain}
+.card h2{font-size:18px;font-weight:500;line-height:1.4;margin:14px 0 6px;cursor:pointer}
+.card .price{font-size:14px;font-weight:500;margin-bottom:14px}
+.card .btns{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.obtn{display:block;width:100%;background:transparent;color:#000;border:1px solid #000;border-radius:21px;padding:8.4px 16.8px;font-size:14px;font-weight:500;cursor:pointer;text-align:center}
+.obtn:hover{background:#000;color:#fff}
+.obtn.soldout{opacity:.55;cursor:default}
+.obtn.soldout:hover{background:transparent;color:#000}
+.obtn.offer{background:#000;color:#fff}
+.obtn.offer:hover{background:#242a2e}
+
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:10px 0 50px}
+.gallery{display:grid;grid-template-columns:90px 1fr;gap:20px}
+.gallery .thumbs{display:flex;flex-direction:column;gap:14px}
+.gallery .thumbs img{width:90px;height:70px;object-fit:contain;cursor:pointer;opacity:.6;border:1px solid transparent}
+.gallery .thumbs img.on{opacity:1;border-color:#ddd}
+.gallery .main{display:flex;align-items:center;justify-content:center;min-height:420px}
+.gallery .main img{max-width:100%;max-height:520px}
+.summary h1{font-size:42px;font-weight:400;line-height:1.2;margin:0 0 18px}
+.summary .price{font-size:22px;font-weight:500;margin-bottom:20px}
+.summary p{font-size:15px;line-height:1.6;margin:0 0 16px}
+.cartrow{display:flex;flex-direction:column;gap:12px;margin:22px 0}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid #000;border-radius:24px;height:48px;padding:0 18px}
+.qty button{background:none;border:0;font-size:20px;cursor:pointer}
+.dbtn{height:48px;border-radius:24px;border:0;background:var(--btn);color:#fff;font-size:16px;cursor:pointer;width:100%}
+.dbtn:hover{background:#000}
+.dbtn.alt{background:#fff;color:#000;border:1px solid #000}
+.dbtn.alt:hover{background:#000;color:#fff}
+.offer-note{font-size:13px;color:#444;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.meta{font-size:14px;line-height:1.8;margin-top:24px}
+.desc{border-top:1px solid #e5e5e5;padding:40px 0 70px}
+.desc h2{font-size:24px;font-weight:600;margin:0 0 18px}
+.desc p{margin:4px 0;font-size:15px}
+
+.msg-page{max-width:640px;margin:80px auto 100px;text-align:center}
+.msg-page h1{font-size:42px;font-weight:400;margin:0 0 18px}
+.msg-page p{line-height:1.6}
+.msg-page .box{border:1px solid #000;border-radius:24px;padding:28px;margin:28px 0;text-align:left}
+.msg-page .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+
+.site-ftr{background:#000;color:#fff;font-size:15px}
+.site-ftr .in{max-width:1280px;margin:0 auto;padding:50px 24px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:30px;line-height:1.7}
+.site-ftr a{text-decoration:none;display:block}
+.site-ftr .copy{font-size:13px;opacity:.8;margin-top:14px}
+
+/* site modals */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.age{background:#3a3a3a;color:#fff;border-radius:6px;padding:40px 30px;text-align:center;width:318px}
+.age h2{font-size:22px;font-weight:600;margin:0 0 10px}
+.age p{font-size:14px;opacity:.85;margin:0 0 22px}
+.age button{background:transparent;border:1px solid #fff;color:#fff;border-radius:4px;padding:8px 18px;margin:0 5px;cursor:pointer}
+.offer-modal{background:#fff;border-radius:24px;width:100%;max-width:520px;padding:34px;position:relative;max-height:92vh;overflow:auto}
+.offer-modal h2{font-size:28px;font-weight:500;margin:0 0 6px}
+.offer-modal .sub{font-size:14px;color:#444;margin:0 0 22px}
+.offer-modal .prod{display:flex;gap:14px;align-items:center;border:1px solid #e5e5e5;border-radius:16px;padding:12px;margin-bottom:20px}
+.offer-modal .prod img{width:90px;height:56px;object-fit:contain}
+.offer-modal .prod b{font-weight:500;font-size:15px;display:block}
+.offer-modal label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+.offer-modal input,.offer-modal textarea{width:100%;border:1px solid #000;border-radius:24px;padding:12px 18px;font:inherit;font-size:15px}
+.offer-modal textarea{border-radius:18px;min-height:84px;resize:vertical}
+.offer-modal .pfx{position:relative}
+.offer-modal .pfx span{position:absolute;left:18px;top:12px;font-size:15px}
+.offer-modal .pfx input{padding-left:34px}
+.offer-modal .x{position:absolute;right:20px;top:18px;background:none;border:0;font-size:24px;cursor:pointer}
+.offer-modal .err{color:#b32d2e;font-size:13px;margin-top:5px}
+.offer-modal .small{font-size:12.5px;color:#555;line-height:1.5;margin:16px 0}
+.offer-modal .ok{text-align:center}
+.offer-modal .ok .tick{width:64px;height:64px;border-radius:50%;background:#000;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:6px auto 16px}
+
+/* ---------- Mail client preview ---------- */
+.mail{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 44px);font-family:var(--wp);background:#f6f8fc}
+.mail .list{border-right:1px solid #dfe3eb;overflow:auto;background:#fff}
+.mail .list h3{margin:0;padding:16px;font-size:15px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.mail .list h3 small{font-weight:400;color:#666}
+.mail .it{padding:12px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.mail .it:hover{background:#f2f6fc}
+.mail .it.on{background:#e8f0fe}
+.mail .it.unread b{font-weight:700}
+.mail .it .s{font-size:13px;color:#333;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .it .t{font-size:11.5px;color:#888;float:right}
+.mail .view{overflow:auto;padding:24px}
+.mail .empty{color:#777;text-align:center;margin-top:120px}
+.mail .hdrs{background:#fff;border-radius:8px;padding:16px 20px;margin-bottom:14px;font-size:13px;color:#444;line-height:1.7}
+.mail .hdrs h2{font-size:20px;margin:0 0 8px;color:#111;font-weight:500}
+.em{max-width:600px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;font-family:var(--site-font);border:1px solid #e5e5e5}
+.em .eh{background:#060604;padding:20px;text-align:center}
+.em .eh img{height:46px}
+.em .eb{padding:28px 30px;font-size:15px;line-height:1.6}
+.em .eb h1{font-size:24px;font-weight:500;margin:0 0 14px}
+.em table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.em td{padding:8px 0;border-bottom:1px solid #eee}
+.em td:last-child{text-align:right;font-weight:500}
+.em .cta{display:inline-block;background:#242a2e;color:#fff;text-decoration:none;border-radius:24px;padding:12px 26px;margin:8px 6px 8px 0;cursor:pointer;border:0;font:inherit;font-size:15px}
+.em .cta.o{background:#fff;color:#000;border:1px solid #000}
+.em .ef{background:#000;color:#fff;font-size:12px;text-align:center;padding:16px;line-height:1.6;opacity:.95}
+.em .note{background:#f5f5f5;border-radius:12px;padding:12px 16px;font-size:14px;margin:14px 0}
+
+/* ---------- WordPress admin ---------- */
+.wpa{display:grid;grid-template-columns:160px 1fr;grid-template-rows:32px 1fr;min-height:calc(100vh - 44px);font-family:var(--wp);font-size:13px;color:#1d2327;background:#f0f0f1}
+.wpbar{grid-column:1/-1;background:#1d2327;color:#f0f0f1;height:32px;display:flex;align-items:center;padding:0 12px;gap:18px;font-size:13px}
+.wpbar b{font-weight:400}
+.wpside{background:#1d2327;color:#f0f0f1}
+.wpside a{display:flex;align-items:center;gap:8px;padding:8px 12px;text-decoration:none;color:#f0f0f1;cursor:pointer;font-size:14px}
+.wpside a:hover{color:#72aee6;background:#2c3338}
+.wpside a.cur{background:#2271b1;color:#fff}
+.wpside .subm{background:#2c3338;padding:5px 0}
+.wpside .subm a{padding:5px 12px 5px 34px;font-size:13px;color:#c3c4c7}
+.wpside .subm a.cur{background:none;color:#fff;font-weight:600}
+.wpside .cnt{background:#d63638;color:#fff;border-radius:9px;font-size:9px;padding:0 6px;line-height:17px;margin-left:auto}
+.wpmain{padding:16px 20px 40px}
+.wpmain h1{font-size:23px;font-weight:400;margin:6px 0 14px;display:flex;gap:10px;align-items:center}
+.wpbtn{display:inline-block;background:#2271b1;color:#fff;border:1px solid #2271b1;border-radius:3px;padding:0 10px;line-height:28px;min-height:30px;cursor:pointer;font-size:13px;text-decoration:none;font-family:var(--wp)}
+.wpbtn:hover{background:#135e96}
+.wpbtn.sec{background:#f6f7f7;color:#2271b1;border-color:#2271b1}
+.wpbtn.sec:hover{background:#f0f0f1}
+.wpbtn.red{background:#fff;color:#b32d2e;border-color:#b32d2e}
+.wpbtn.grn{background:#00a32a;border-color:#00a32a}
+.wpbtn[disabled]{opacity:.45;cursor:not-allowed}
+.subsubsub{list-style:none;margin:8px 0;padding:0;display:flex;gap:4px;font-size:13px;color:#646970}
+.subsubsub a{color:#2271b1;cursor:pointer;text-decoration:none}
+.subsubsub a.cur{color:#000;font-weight:600}
+.notice{background:#fff;border-left:4px solid #00a32a;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:9px 12px;margin:10px 0 14px}
+.notice.info{border-left-color:#72aee6}
+.notice.warn{border-left-color:#dba617}
+table.wpt{width:100%;border-collapse:collapse;background:#fff;border:1px solid #c3c4c7}
+.wpt th{text-align:left;font-weight:400;padding:8px 10px;border-bottom:1px solid #c3c4c7;color:#2c3338}
+.wpt td{padding:9px 10px;vertical-align:top;border-bottom:1px solid #f0f0f1}
+.wpt tr:nth-child(even) td{background:#f6f7f7}
+.wpt .ra{font-size:12px;margin-top:4px;visibility:hidden}
+.wpt tr:hover .ra{visibility:visible}
+.wpt .ra a{color:#2271b1;cursor:pointer}
+.wpt .ra a.del{color:#b32d2e}
+.wpt a.t{color:#2271b1;font-weight:600;cursor:pointer;text-decoration:none;font-size:14px}
+.st{display:inline-block;border-radius:3px;padding:2px 8px;font-size:12px;line-height:18px;white-space:nowrap}
+.st.pending{background:#f8dda7;color:#94660c}
+.st.countered{background:#e5f0fa;color:#135e96}
+.st.accepted,.st.counter_accepted{background:#c6e1c6;color:#5b841b}
+.st.rejected{background:#eba3a3;color:#761919}
+.st.expired{background:#e5e5e5;color:#777}
+.st.deleted{background:#e5e5e5;color:#777}
+.cd{font-variant-numeric:tabular-nums}
+.cd.low{color:#b32d2e;font-weight:600}
+.postbox{background:#fff;border:1px solid #c3c4c7;margin-bottom:16px}
+.postbox h2{font-size:14px;margin:0;padding:10px 12px;border-bottom:1px solid #c3c4c7;font-weight:600}
+.postbox .inside{padding:12px}
+.cols{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;font-size:13px}
+.kv dt{color:#646970}
+.kv dd{margin:0}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{padding:7px 0 7px 16px;border-left:2px solid #c3c4c7;position:relative;font-size:12.5px}
+.timeline li:before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:#2271b1}
+.timeline small{color:#646970;display:block}
+.form-table{width:100%;border-collapse:collapse}
+.form-table th{width:240px;text-align:left;padding:16px 10px 16px 0;vertical-align:top;font-weight:600;font-size:14px}
+.form-table td{padding:12px 10px;vertical-align:top}
+.form-table input[type=text],.form-table input[type=email],.form-table input[type=number],.form-table select,.form-table textarea{border:1px solid #8c8f94;border-radius:4px;padding:3px 8px;min-height:30px;font-family:var(--wp);font-size:14px}
+.form-table textarea{width:440px;min-height:70px}
+.desc-s{color:#646970;font-size:13px;margin:4px 0 0;font-style:normal}
+.nav-tab-wrapper{border-bottom:1px solid #c3c4c7;margin:0 0 16px;display:flex;gap:4px}
+.nav-tab{border:1px solid #c3c4c7;border-bottom:0;background:#dcdcde;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;color:#50575e;margin-bottom:-1px}
+.nav-tab.on{background:#f0f0f1;color:#000;border-bottom:1px solid #f0f0f1}
+.mini{width:100%;border-collapse:collapse;background:#fff;border:1px solid #c3c4c7;max-width:760px}
+.mini td,.mini th{padding:8px 10px;border-bottom:1px solid #f0f0f1;text-align:left;font-size:13px}
+.mini th{font-weight:600}
+.lock{color:#646970;font-size:12px}
+.wpmodal{background:#fff;width:440px;max-width:96vw;font-family:var(--wp);font-size:13px;box-shadow:0 5px 15px rgba(0,0,0,.4)}
+.wpmodal h2{margin:0;padding:14px 16px;border-bottom:1px solid #dcdcde;font-size:16px;font-weight:600}
+.wpmodal .b{padding:16px}
+.wpmodal .f{padding:12px 16px;border-top:1px solid #dcdcde;background:#f6f7f7;display:flex;justify-content:flex-end;gap:8px}
+.wpmodal label{display:block;font-weight:600;margin:10px 0 4px}
+.wpmodal input,.wpmodal textarea{width:100%;border:1px solid #8c8f94;border-radius:4px;padding:5px 8px;font-family:var(--wp);font-size:14px}
+.cards4{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.cards4 div{background:#fff;border:1px solid #c3c4c7;padding:12px}
+.cards4 b{font-size:22px;font-weight:400;display:block}
+.cards4 span{color:#646970;font-size:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2327;color:#fff;font-family:var(--wp);font-size:13px;padding:10px 16px;border-radius:4px;z-index:2000;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+
+<div id="poc">
+  <span class="tag">POC</span>
+  <div class="grp"><span class="lbl">Storefront</span>
+    <button data-go="category">Airsoft Rifles</button>
+    <button data-go="product/4">Product page</button>
+    <button data-go="pistols">Pistols (excluded)</button>
+  </div>
+  <div class="grp"><span class="lbl">Emails</span>
+    <button data-go="mail/customer">Customer inbox<span class="dot hidden" id="dotC"></span></button>
+    <button data-go="mail/admin">Admin inbox<span class="dot hidden" id="dotA"></span></button>
+  </div>
+  <div class="grp"><span class="lbl">WP Admin</span>
+    <button data-go="admin/offers">Offers<span class="dot hidden" id="dotO"></span></button>
+    <button data-go="admin/settings">Offer settings</button>
+  </div>
+  <div class="grp">
+    <button id="ff" title="Moves the demo clock forward to test expiry">⏩ +5 min</button>
+    <button id="reset" title="Clears demo data">↺ Reset</button>
+  </div>
+  <span class="clock" id="clock"></span>
+</div>
+
+<div id="app"></div>
+<div id="layer"></div>
+
+<script>
+/* ================= DATA ================= */
+const IMG='https://neoairguns.co.uk/wp-content/uploads/';
+const LOGO=IMG+'2025/07/NEO-Logo.png';
+const CATS={
+ 'airsoft-assault-rifles':{name:'Airsoft Assault Rifles',group:'Airsoft Guns'},
+ 'airsoft-smgs':{name:'Airsoft SMGs',group:'Airsoft Guns'},
+ 'airsoft-sniper-rifles':{name:'Airsoft Sniper Rifles',group:'Airsoft Guns'},
+ 'airsoft-shotguns':{name:'Airsoft Shotguns',group:'Airsoft Guns'},
+ 'airsoft-pistols':{name:'Airsoft Pistols',group:'Airsoft Guns',excluded:true}
+};
+const PRODUCTS=[
+ {id:1,cat:'airsoft-assault-rifles',name:'Tokyo Marui FPR Mk4 Carbine EVOLT RS AEG Airsoft Rifle (Black)',price:899.99,sold:true,img:IMG+'2026/08/Tokyo-Marui-FPR-Mk4-Carbine-EVOLT-RS-AEG-Airsoft-Rifle-Black.jpg',sku:'2301'},
+ {id:2,cat:'airsoft-assault-rifles',name:'Umarex GHK Heckler & Koch HK416 A5 GBB Airsoft Rifle (Black)',price:858.99,sold:true,img:IMG+'2026/05/Umarex-Heckler-Koch-HK416-A5-GBB-Airsoft-Rifle-Black.webp',sku:'2288'},
+ {id:3,cat:'airsoft-assault-rifles',name:'Umarex Heckler & Koch HK M110 A1 GBB Airsoft Rifle (FDE)',price:838.99,sold:true,img:IMG+'2026/04/Umarex-Heckler-Koch-HK-M110-A1-GBB-Airsoft-Rifle-FDE-300x169.webp',sku:'2290'},
+ {id:4,cat:'airsoft-assault-rifles',name:'Umarex Heckler & Koch HK33 GBB Airsoft Rifle (Black)',price:748.99,img:IMG+'2026/04/Umarex-Heckler-Koch-HK33-GBB-Airsoft-Rifle-Black-600x338.webp',sku:'2292',
+  gallery:[IMG+'2026/04/Umarex-Heckler-Koch-HK33-GBB-Airsoft-Rifle-Black-600x338.webp',IMG+'2026/04/Umarex-Heckler-Koch-HK33-GBB-Airsoft-Rifle-Black-2-600x338.webp',IMG+'2026/04/Umarex-Heckler-Koch-HK33-GBB-Airsoft-Rifle-Black-3.webp',IMG+'2026/04/Umarex-Heckler-Koch-HK33-GBB-Airsoft-Rifle-Black-5.webp',IMG+'2026/04/Umarex-Heckler-Koch-HK33-GBB-Airsoft-Rifle-Black-4-600x338.webp'],
+  specs:['Power source: Gas','Velocity: 328 fps (approx.) +/- 10% with 0.20g BBs','Calibre: 6mm BB','Magazine capacity: 35 rounds','Length: 920mm','Weight: 3150g','Blowback: Yes (Gas)','Stock: Fixed'],brand:'Umarex'},
+ {id:5,cat:'airsoft-assault-rifles',name:'Tokyo Marui AKX GBB Airsoft Rifle (Black)',price:669.99,img:IMG+'2026/01/Tokyo-Marui-AKX-GBB-Airsoft-Rifle-Black.jpg',sku:'2241',brand:'Tokyo Marui'},
+ {id:6,cat:'airsoft-assault-rifles',name:'Tokyo Marui Mk18 Mod.1 GBB Airsoft Rifle (Black/Tan)',price:663.99,img:IMG+'2026/01/Tokyo-Marui-Mk18-MOD.1-GBB-Airsoft-Rifle-BlackTan-300x159.png',sku:'2237',brand:'Tokyo Marui'},
+ {id:7,cat:'airsoft-assault-rifles',name:'VegaForce Company AV74M GBB Airsoft Rifle (Black)',price:659.99,img:IMG+'2026/02/VegaForce-Company-AV74M-GBB-Airsoft-Rifle-Black-300x95.jpg',sku:'2259',brand:'VegaForce Company'},
+ {id:8,cat:'airsoft-assault-rifles',name:'Tokyo Marui Mk18 Mod.1 CQBR M4 NGRS AEG Airsoft Rifle (Black/FDE)',price:639.99,img:IMG+'2026/02/Tokyo-Marui-MK18-Mod-1-CQBR-M4-NGRS-AEG-Airsoft-Rifle-Black_FDE-300x213.jpg',sku:'2262',brand:'Tokyo Marui'},
+ {id:21,cat:'airsoft-pistols',name:'Krytac SilencerCo Maxim 9 GBB Airsoft Pistol (Black)',price:289.99,img:IMG+'2025/07/KRYTAC-SilencerCo-Maxim-9-GBB-1-1024x629.jpeg',sku:'1904',brand:'Krytac'},
+ {id:22,cat:'airsoft-pistols',name:'Umarex GHK Glock 17 GBB Airsoft Pistol (Black)',price:259.99,sold:true,img:IMG+'2026/09/Glock-17-Gen4-GBB-Airsoft-Pistol-Black-1024x576.webp',sku:'2318'},
+ {id:23,cat:'airsoft-pistols',name:'EMG x Taran Tactical Pit Viper GBB Airsoft Pistol (Black)',price:249.99,img:IMG+'2026/01/EMG-x-Taran-Tactical-Pit-Viper-GBB-Airsoft-Pistol-Black--1024x768.jpg',sku:'2230',brand:'EMG'},
+ {id:24,cat:'airsoft-pistols',name:'EMG x Taran Tactical Sand Viper GBB Airsoft Pistol (Tan)',price:249.99,sold:true,img:IMG+'2026/01/EMG-x-Taran-Tactical-Sand-Viper-GBB-Airsoft-Pistol-Tan-2.jpg',sku:'2231'}
+];
+const P=id=>PRODUCTS.find(p=>p.id==id);
+const MIN=60000;
+
+let S; // state
+function defaults(){
+  const t=Date.now();
+  return {
+    offset:0, ageOk:false, nextId:1004, lastCustomer:'james.carter@example.com',
+    settings:{enabled:true,offerMins:10,counterMins:10,label:'Make an Offer',adminEmail:'info@neoairguns.co.uk',oos:false,
+      modes:{'airsoft-assault-rifles':'offer','airsoft-smgs':'offer','airsoft-sniper-rifles':'offer','airsoft-shotguns':'offer','airsoft-pistols':'cart'},
+      overrides:{},
+      notify:{adminNew:true,custReceived:true,custAccepted:true,custRejected:true,custCountered:true,adminCounterAccepted:true,custExpired:false},
+      paymentNote:'A member of our store team will contact you by email within one working day to arrange payment and collection/delivery privately. No online payment is required.'},
+    offers:[
+      {id:1001,pid:5,name:'Daniel Hughes',email:'dan.hughes@example.com',amount:600,msg:'Would you take £600? Can collect from the Upper Street store this week.',status:'pending',created:t-3*MIN,expires:t+7*MIN,history:[{t:t-3*MIN,txt:'Offer of £600.00 submitted by customer'}]},
+      {id:1002,pid:6,name:'Priya Shah',email:'priya.shah@example.com',amount:560,msg:'',status:'countered',counter:{amount:620,msg:'Best we can do is £620 for this one.'},created:t-9*MIN,expires:t+6*MIN,history:[{t:t-9*MIN,txt:'Offer of £560.00 submitted by customer'},{t:t-4*MIN,txt:'Counter offer of £620.00 sent by admin'}]},
+      {id:1003,pid:8,name:'Tom Ellis',email:'tom.ellis@example.com',amount:610,msg:'Cash buyer.',status:'accepted',created:t-60*MIN,expires:t-50*MIN,history:[{t:t-60*MIN,txt:'Offer of £610.00 submitted by customer'},{t:t-55*MIN,txt:'Offer accepted by admin'}]}
+    ],
+    emails:[]
+  };
+}
+function load(){try{const s=JSON.parse(localStorage.getItem('neo_offer_poc'));if(s&&s.settings)return s}catch(e){}return defaults()}
+function save(){try{localStorage.setItem('neo_offer_poc',JSON.stringify(S))}catch(e){}}
+S=load();
+const now=()=>Date.now()+S.offset;
+const gbp=n=>(n<0?'−':'')+'£'+Math.abs(Number(n)).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtT=t=>new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const STL={pending:'Pending',countered:'Countered',accepted:'Accepted',rejected:'Rejected',counter_accepted:'Counter accepted',expired:'Expired'};
+
+function modeFor(p){
+  if(!S.settings.enabled) return 'cart';
+  if(CATS[p.cat].excluded) return 'cart';
+  return S.settings.overrides[p.id]||S.settings.modes[p.cat]||'cart';
+}
+function offerAllowed(p){const m=modeFor(p);return (m==='offer'||m==='both')&&(!p.sold||S.settings.oos)}
+
+/* ================= EMAILS ================= */
+function shell(inner){return `<div class="em"><div class="eh"><img src="${LOGO}" alt="NEO"></div><div class="eb">${inner}</div><div class="ef">NEO® · 264 Upper Street, London, N1 2UQ<br>info@neoairguns.co.uk · (+44) 020 7916 6597</div></div>`}
+function offerTable(o,extra=''){const p=P(o.pid);return `<table><tr><td>Offer reference</td><td>#${o.id}</td></tr><tr><td>Product</td><td>${esc(p.name)}</td></tr><tr><td>List price</td><td>${gbp(p.price)}</td></tr><tr><td>Offered price</td><td>${gbp(o.amount)}</td></tr>${extra}</table>`}
+function mail(role,key,o,subject,body){
+  if(key && !S.settings.notify[key]) return;
+  S.emails.unshift({id:Date.now()+Math.random(),role,to:role==='admin'?S.settings.adminEmail:o.email,toName:role==='admin'?'NEO Admin':o.name,subject,html:shell(body),time:now(),oid:o.id,read:false});
+}
+function sendNew(o){
+  const p=P(o.pid);
+  mail('admin','adminNew',o,`New offer #${o.id}: ${gbp(o.amount)} for ${p.name}`,
+   `<h1>New offer received</h1><p>${esc(o.name)} (${esc(o.email)}) has made an offer.</p>${offerTable(o,`<tr><td>Difference</td><td>${gbp(o.amount-p.price)} (${Math.round((o.amount/p.price)*100)}% of list)</td></tr><tr><td>Responds by</td><td>${fmtT(o.expires)}</td></tr>`)}${o.msg?`<div class="note"><b>Customer message:</b><br>${esc(o.msg)}</div>`:''}<p>This offer is valid for ${S.settings.offerMins} minutes.</p><button class="cta" data-go="admin/offer/${o.id}">Review offer in dashboard</button>`);
+  mail('customer','custReceived',o,`We've received your offer #${o.id}`,
+   `<h1>Thanks, ${esc(o.name.split(' ')[0])} – we've got your offer</h1><p>Our team will review it and reply by email.</p>${offerTable(o)}<p>Your offer is valid for ${S.settings.offerMins} minutes from submission.</p>`);
+}
+function sendAccepted(o){
+  mail('customer','custAccepted',o,`Good news – your offer #${o.id} has been accepted`,
+   `<h1>Your offer has been accepted</h1><p>Hi ${esc(o.name.split(' ')[0])}, we're happy to accept your offer.</p>${offerTable(o,`<tr><td>Agreed price</td><td>${gbp(o.amount)}</td></tr>`)}<div class="note"><b>Next steps – payment</b><br>${esc(S.settings.paymentNote)}</div><p style="font-size:13px;color:#555">Remember: you must be 18+ and provide a valid defence under the VCRA Act 2006 to purchase airsoft guns.</p>`);
+}
+function sendRejected(o,reason){
+  mail('customer','custRejected',o,`Update on your offer #${o.id}`,
+   `<h1>Your offer was not accepted</h1><p>Hi ${esc(o.name.split(' ')[0])}, thank you for your offer. Unfortunately we're unable to accept it on this occasion.</p>${offerTable(o)}${reason?`<div class="note">${esc(reason)}</div>`:''}<p>You're welcome to submit a new offer on the product page.</p><button class="cta o" data-go="product/${o.pid}">View product</button>`);
+}
+function sendCounter(o){
+  mail('customer','custCountered',o,`Counter offer for #${o.id}: ${gbp(o.counter.amount)}`,
+   `<h1>We've sent you a counter offer</h1><p>Hi ${esc(o.name.split(' ')[0])}, thanks for your offer. We'd like to propose the following:</p>${offerTable(o,`<tr><td>Our counter offer</td><td>${gbp(o.counter.amount)}</td></tr><tr><td>Valid until</td><td>${fmtT(o.expires)}</td></tr>`)}${o.counter.msg?`<div class="note">${esc(o.counter.msg)}</div>`:''}<p>This counter offer is valid for <b>${S.settings.counterMins} minutes</b>.</p><button class="cta" data-accept-counter="${o.id}">Accept counter offer</button><button class="cta o" data-decline-counter="${o.id}">Decline</button>`);
+}
+function sendCounterAccepted(o){
+  mail('admin','adminCounterAccepted',o,`Counter offer accepted #${o.id}: ${gbp(o.counter.amount)}`,
+   `<h1>Customer accepted your counter offer</h1>${offerTable(o,`<tr><td>Agreed price</td><td>${gbp(o.counter.amount)}</td></tr><tr><td>Customer</td><td>${esc(o.name)} · ${esc(o.email)}</td></tr>`)}<p>Please contact the customer privately to arrange payment.</p><button class="cta" data-go="admin/offer/${o.id}">Open in dashboard</button>`);
+  mail('customer','custAccepted',o,`Confirmed – agreed price ${gbp(o.counter.amount)} (#${o.id})`,
+   `<h1>Deal confirmed</h1><p>Hi ${esc(o.name.split(' ')[0])}, you've accepted our counter offer.</p>${offerTable(o,`<tr><td>Agreed price</td><td>${gbp(o.counter.amount)}</td></tr>`)}<div class="note"><b>Next steps – payment</b><br>${esc(S.settings.paymentNote)}</div>`);
+}
+function sendExpired(o){
+  mail('customer','custExpired',o,`Your offer #${o.id} has expired`,`<h1>Your offer has expired</h1>${offerTable(o)}<p>You're welcome to submit a new offer.</p>`);
+}
+
+/* ================= ACTIONS ================= */
+function log(o,txt){o.history.push({t:now(),txt})}
+function act(id,what,data={}){
+  const o=S.offers.find(x=>x.id==id); if(!o) return;
+  if(what==='accept'){o.status='accepted';log(o,'Offer accepted by admin');sendAccepted(o);toast('Offer accepted – customer emailed')}
+  if(what==='reject'){o.status='rejected';log(o,'Offer rejected by admin'+(data.reason?` – "${data.reason}"`:''));sendRejected(o,data.reason);toast('Offer rejected – customer emailed')}
+  if(what==='counter'){o.status='countered';o.counter={amount:data.amount,msg:data.msg};o.expires=now()+S.settings.counterMins*MIN;log(o,`Counter offer of ${gbp(data.amount)} sent by admin`);sendCounter(o);toast('Counter offer sent to customer')}
+  if(what==='delete'){S.offers=S.offers.filter(x=>x.id!=id);toast('Offer deleted')}
+  save();render();
+}
+function expireTick(){
+  let ch=false;
+  S.offers.forEach(o=>{if((o.status==='pending'||o.status==='countered')&&now()>o.expires){log(o,(o.status==='countered'?'Counter offer':'Offer')+' expired (validity period ended)');o.status='expired';sendExpired(o);ch=true}});
+  if(ch){save();render()}
+}
+
+/* ================= ROUTER ================= */
+let route=location.hash.slice(1)||'category';
+function go(r){route=r;location.hash=r;window.scrollTo(0,0);render()}
+window.addEventListener('hashchange',()=>{const r=location.hash.slice(1);if(r&&r!==route){route=r;render()}});
+
+function render(){
+  const [v,a,b]=route.split('/');
+  document.querySelectorAll('#poc [data-go]').forEach(x=>{const g=x.dataset.go;x.classList.toggle('on',route===g||(g==='admin/offers'&&route.startsWith('admin/offer')))});
+  let html='';
+  if(v==='category') html=site(category('airsoft-assault-rifles'));
+  else if(v==='pistols') html=site(category('airsoft-pistols'));
+  else if(v==='product') html=site(product(P(a)));
+  else if(v==='counter') html=site(counterPage(a,b));
+  else if(v==='mail') html=mailView(a,b);
+  else if(v==='admin') html=admin(a,b);
+  document.getElementById('app').innerHTML=html;
+  badges(); if(typeof tick==='function') tick();
+  if((v==='category'||v==='pistols'||v==='product'||v==='counter')&&!S.ageOk) ageGate(); else if(document.querySelector('.age')) closeLayer();
+}
+function badges(){
+  const uc=S.emails.filter(e=>e.role==='customer'&&!e.read).length, ua=S.emails.filter(e=>e.role==='admin'&&!e.read).length, po=S.offers.filter(o=>o.status==='pending').length;
+  const set=(id,n)=>{const d=document.getElementById(id);d.textContent=n;d.classList.toggle('hidden',!n)};
+  set('dotC',uc);set('dotA',ua);set('dotO',po);
+}
+
+/* ================= STOREFRONT ================= */
+const chev=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 4L6 8l4.5-4" stroke-width="1.5"/></svg>`;
+function site(body){
+  return `<header class="site-hdr"><div class="in">
+    <a class="logo" data-go="category"><img src="${LOGO}" alt="neo-logo"></a>
+    <nav><a data-go="category">Guns ${chev}</a><a>Gun Accessories ${chev}</a><a>Gear ${chev}</a></nav>
+    <div class="search"><span>🔍</span><input type="search" placeholder="Search products…"></div>
+    <div class="cart"><span class="pill">£0.00</span><img src="https://storage.googleapis.com/agni_patterns_bucket/luminate/cart.png" width="34" height="34" alt="" style="filter:invert(1)"></div>
+  </div></header>${body}
+  <footer class="site-ftr"><div class="in">
+    <div><b>Tuesday to Friday</b><br>10:30 – 18:00<br><b>Saturday</b><br>10:30 – 17:00</div>
+    <div>info@neoairguns.co.uk<br>(+44) 020 7916 6597<br>264 Upper Street<br>London, N1 2UQ<div class="copy">Copyright © NEO. 2026 All rights reserved.</div></div>
+    <div><a>About Us</a><a>Our Partners</a><a>Delivery Information</a><a>Wholesale</a><a>Terms &amp; Conditions</a></div>
+    <div><a>Privacy &amp; Cookies</a><a>Returns Policy</a><a>Air Gun Law</a><a>Scope Guide</a><a>FAQs</a><a style="margin-top:10px">Instagram</a><a>YouTube</a></div>
+  </div></footer>`;
+}
+function buttonsFor(p,big){
+  if(p.sold && !S.settings.oos) return big?`<button class="dbtn" disabled style="opacity:.5">Sold Out</button>`:`<span class="obtn soldout">Sold Out</span>`;
+  const m=p.sold?'offer':modeFor(p); const L=esc(S.settings.label);
+  const cart=big?`<button class="dbtn${m==='both'?' alt':''}" data-cart="${p.id}">Add to cart</button>`:`<button class="obtn" data-cart="${p.id}">Add to cart</button>`;
+  const off=big?`<button class="dbtn" data-offer="${p.id}">${L}</button>`:`<button class="obtn offer" data-offer="${p.id}">${L}</button>`;
+  if(m==='offer') return off; if(m==='both') return off+cart; return cart;
+}
+function category(cat){
+  const list=PRODUCTS.filter(p=>p.cat===cat);const c=CATS[cat];
+  const brands=[...new Set(list.map(p=>p.name.split(' ')[0]))];
+  return `<div class="wrap"><div class="cat-hero"><h1>${c.name}</h1></div>
+  <div class="shop"><aside><h3>Filter by Brand</h3>${brands.map(b=>`<label><input type="checkbox"> ${b}</label>`).join('')}</aside>
+  <div><div class="toolbar"><span>Showing all ${list.length} results</span><select><option>Default sorting</option><option>Sort by price: high to low</option></select></div>
+  <div class="grid">${list.map(p=>`<div class="card"><div class="img" data-go="product/${p.id}"><img src="${p.img}" alt="" loading="lazy"></div>
+   <h2 data-go="product/${p.id}">${esc(p.name)}</h2><div class="price">${gbp(p.price)}</div><div class="btns">${buttonsFor(p,false)}</div></div>`).join('')}</div></div></div></div>`;
+}
+function product(p){
+  if(!p) return '<div class="wrap"><p>Product not found.</p></div>';
+  const g=p.gallery||[p.img]; const off=offerAllowed(p);
+  return `<div class="wrap"><div class="crumbs"><a data-go="category">Home</a> / <a data-go="${CATS[p.cat].excluded?'pistols':'category'}">${CATS[p.cat].name}</a> / ${esc(p.name)}</div>
+  <div class="pdp"><div class="gallery"><div class="thumbs">${g.map((s,i)=>`<img src="${s}" class="${i?'':'on'}" data-thumb="${s}">`).join('')}</div><div class="main"><img id="mainimg" src="${g[0]}" alt=""></div></div>
+  <div class="summary"><h1>${esc(p.name)}</h1><div class="price">${gbp(p.price)}</div>
+   <p>You must be 18+ years old to purchase this product. You must also provide a valid defence under the VCRA Act 2006. To do this, enter your valid defence in the “order notes” section at checkout. For help or questions regarding a valid defence, email us info@neoairguns.co.uk or call our store team 020 7916 6597.</p>
+   <p>${p.sold?'Out of stock':'Available online. If you would like to view in store, email us or call 020 7916 6597'}</p>
+   <div class="cartrow">${(modeFor(p)!=='offer'&&!p.sold)?`<div class="qty"><button>-</button><span>1</span><button>+</button></div>`:''}${buttonsFor(p,true)}</div>
+   ${off?`<div class="offer-note"><span>ⓘ</span><span>Make us an offer – no account needed. Offers are valid for ${S.settings.offerMins} minutes and we'll reply by email. If accepted, payment is arranged privately by email.</span></div>`:''}
+   <div class="meta">SKU: ${p.sku}<br>Category: ${CATS[p.cat].name}, Airsoft Guns, All Products${p.brand?', '+p.brand:''}</div></div></div>
+  <div class="desc"><h2>Description</h2>${(p.specs||['Power source: Gas','Calibre: 6mm BB']).map(s=>`<p>${s}</p>`).join('')}</div></div>`;
+}
+function counterPage(id,ok){
+  const o=S.offers.find(x=>x.id==id);
+  if(!o) return `<div class="msg-page"><h1>Offer not found</h1><p>This offer may have been removed.</p></div>`;
+  const p=P(o.pid);
+  if(ok==='declined') return `<div class="msg-page"><h1>Counter offer declined</h1><p>Thanks for letting us know. You're welcome to make a new offer at any time.</p><button class="dbtn" style="max-width:280px" data-go="product/${p.id}">Back to product</button></div>`;
+  if(o.status==='counter_accepted') return `<div class="msg-page"><h1>Deal confirmed</h1><p>You've accepted our counter offer. A confirmation has been sent to ${esc(o.email)}.</p>
+   <div class="box"><div class="row"><span>Product</span><b style="font-weight:500;text-align:right;max-width:70%">${esc(p.name)}</b></div><div class="row"><span>Agreed price</span><b style="font-weight:500">${gbp(o.counter.amount)}</b></div><div class="row"><span>Reference</span><span>#${o.id}</span></div></div>
+   <p>${esc(S.settings.paymentNote)}</p><button class="dbtn" style="max-width:280px" data-go="category">Continue shopping</button></div>`;
+  return `<div class="msg-page"><h1>This counter offer has expired</h1><p>Counter offers are valid for ${S.settings.counterMins} minutes. Status: <b>${STL[o.status]}</b>.</p><button class="dbtn" style="max-width:280px" data-go="product/${p.id}">Make a new offer</button></div>`;
+}
+
+/* ---- modals ---- */
+function layer(h){document.getElementById('layer').innerHTML=`<div class="ov">${h}</div>`}
+function closeLayer(){document.getElementById('layer').innerHTML=''}
+function ageGate(){layer(`<div class="age"><h2>Age Verification</h2><p>You must confirm that you are 18+ years old</p><button data-age="y">Yes</button><button data-age="n">No</button></div>`)}
+function offerForm(p){
+  layer(`<div class="offer-modal" id="om"><button class="x" data-close>×</button><h2>${esc(S.settings.label)}</h2><p class="sub">No account needed. We'll respond to your offer by email.</p>
+  <div class="prod"><img src="${p.img}"><div><b>${esc(p.name)}</b><span style="font-size:14px">List price: ${gbp(p.price)}</span></div></div>
+  <form id="offerForm" novalidate>
+   <label>Your offer *</label><div class="pfx"><span>£</span><input name="amount" type="number" step="0.01" min="0" placeholder="0.00"></div><div class="err" id="e_amount"></div>
+   <label>Full name *</label><input name="name" type="text" autocomplete="name"><div class="err" id="e_name"></div>
+   <label>Email address *</label><input name="email" type="email" value="" autocomplete="email"><div class="err" id="e_email"></div>
+   <label>Message <span style="font-weight:400;color:#666">(optional)</span></label><textarea name="msg" placeholder="Anything you'd like us to know"></textarea>
+   <p class="small">Your offer is valid for <b>${S.settings.offerMins} minutes</b>. If accepted, payment is arranged privately by email – no online checkout. You must be 18+ and provide a valid defence under the VCRA Act 2006.</p>
+   <button class="dbtn" type="submit">Submit offer</button>
+   <p class="small" style="text-align:center;margin-bottom:0"><a style="cursor:pointer;text-decoration:underline" id="fillDemo">Fill with demo details</a></p>
+  </form></div>`);
+  document.getElementById('fillDemo').onclick=()=>{const f=document.getElementById('offerForm');f.amount.value=Math.round(p.price*0.85);f.name.value='James Carter';f.email.value='james.carter@example.com';f.msg.value='Could you do this price? Happy to collect in store.'};
+  document.getElementById('offerForm').onsubmit=e=>{
+    e.preventDefault();const f=e.target;let ok=true;const err=(k,m)=>{document.getElementById('e_'+k).textContent=m;if(m)ok=false};
+    const amt=parseFloat(f.amount.value);
+    err('amount',!(amt>0)?'Please enter the price you would like to offer.':'');
+    err('name',!f.name.value.trim()?'Please enter your name.':'');
+    err('email',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())?'Please enter a valid email address.':'');
+    if(!ok) return;
+    const o={id:S.nextId++,pid:p.id,name:f.name.value.trim(),email:f.email.value.trim(),amount:Math.round(amt*100)/100,msg:f.msg.value.trim(),status:'pending',created:now(),expires:now()+S.settings.offerMins*MIN,history:[]};
+    log(o,`Offer of ${gbp(o.amount)} submitted by customer`);
+    S.offers.unshift(o);S.lastCustomer=o.email;sendNew(o);save();badges();
+    document.getElementById('om').innerHTML=`<button class="x" data-close>×</button><div class="ok"><div class="tick">✓</div><h2>Offer submitted</h2><p class="sub" style="margin-top:8px">Thanks, ${esc(o.name.split(' ')[0])}. Your offer of <b>${gbp(o.amount)}</b> for the ${esc(p.name)} has been sent to our team.</p>
+     <div class="prod" style="justify-content:space-between"><span>Reference</span><b>#${o.id}</b></div>
+     <p class="small">We'll email you at <b>${esc(o.email)}</b> when we accept, reject or counter your offer. This offer is valid until <b>${new Date(o.expires).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</b>.</p>
+     <button class="dbtn" data-close>Continue shopping</button></div>`;
+  };
+}
+
+/* ================= MAIL ================= */
+function mailView(role,eid){
+  const list=S.emails.filter(e=>e.role===role);
+  const sel=list.find(e=>String(e.id)===eid)||list[0];
+  if(sel&&!sel.read){sel.read=true;save()}
+  const who=role==='admin'?S.settings.adminEmail:'Customer mailboxes';
+  return `<div class="mail"><div class="list"><h3>${role==='admin'?'Admin inbox':'Customer inbox'} <small>${esc(who)}</small></h3>
+   ${list.length?list.map(e=>`<div class="it ${e===sel?'on':''} ${e.read?'':'unread'}" data-go="mail/${role}/${e.id}"><span class="t">${new Date(e.time).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span><b>${role==='admin'?'NEO Make an Offer':'NEO®'}</b> <span style="color:#888;font-size:12px">→ ${esc(e.to)}</span><div class="s">${esc(e.subject)}</div></div>`).join(''):'<p style="padding:16px;color:#777">No emails yet. Submit an offer from the storefront or action one in WP Admin.</p>'}
+  </div><div class="view">${sel?`<div class="hdrs"><h2>${esc(sel.subject)}</h2><b>From:</b> NEO® &lt;info@neoairguns.co.uk&gt;<br><b>To:</b> ${esc(sel.toName)} &lt;${esc(sel.to)}&gt;<br><b>Sent:</b> ${fmtT(sel.time)}</div>${sel.html}`:'<div class="empty">Select an email</div>'}</div></div>`;
+}
+
+/* ================= WP ADMIN ================= */
+let filter='all';
+function admin(page,id){
+  const po=S.offers.filter(o=>o.status==='pending').length;
+  const side=`<div class="wpside">
+   <a>🏠 Dashboard</a><a>📌 Posts</a><a>🖼 Media</a><a>📄 Pages</a><a>💬 Comments</a><a>🛒 WooCommerce</a><a>📦 Products</a>
+   <a class="${page!=='settings'?'cur':''}" data-go="admin/offers">🏷 Offers ${po?`<span class="cnt">${po}</span>`:''}</a>
+   <div class="subm"><a class="${page==='offers'||page==='offer'?'cur':''}" data-go="admin/offers">All Offers</a><a class="${page==='settings'?'cur':''}" data-go="admin/settings">Settings</a></div>
+   <a>🎨 Appearance</a><a>🔌 Plugins</a><a>👤 Users</a><a>⚙️ Settings</a></div>`;
+  const body=page==='settings'?settingsPage():page==='offer'?offerDetail(id):offersList();
+  return `<div class="wpa"><div class="wpbar"><b>Ⓦ</b><b>🏠 NEO®</b><b>💬 0</b><b>＋ New</b><span style="margin-left:auto">Howdy, neo-admin</span></div>${side}<div class="wpmain">${body}</div></div>`;
+}
+function cdown(o){
+  if(o.status!=='pending'&&o.status!=='countered') return '<span style="color:#a7aaad">—</span>';
+  return `<span class="cd" data-exp="${o.expires}"></span>`;
+}
+function offersList(){
+  const counts={all:S.offers.length};Object.keys(STL).forEach(k=>counts[k]=S.offers.filter(o=>o.status===k).length);
+  const rows=S.offers.filter(o=>filter==='all'||o.status===filter);
+  const tabs=['all','pending','countered','accepted','counter_accepted','rejected','expired'];
+  return `<h1>Offers <a class="wpbtn sec" data-go="admin/settings">Settings</a></h1>
+  <div class="cards4">${['pending','countered','accepted','rejected','expired'].map(k=>`<div><b>${k==='accepted'?counts.accepted+counts.counter_accepted:counts[k]}</b><span>${STL[k]}</span></div>`).join('')}</div>
+  <ul class="subsubsub">${tabs.map((t,i)=>`<li><a class="${filter===t?'cur':''}" data-filter="${t}">${t==='all'?'All':STL[t]}</a> (${counts[t]})${i<tabs.length-1?' |':''}</li>`).join('')}</ul>
+  <table class="wpt"><thead><tr><th style="width:60px">Offer</th><th>Product</th><th>Customer</th><th>List price</th><th>Offer</th><th>Counter</th><th>Status</th><th>Expires in</th><th>Date</th><th style="width:250px">Actions</th></tr></thead><tbody>
+  ${rows.length?rows.map(o=>{const p=P(o.pid);const pend=o.status==='pending';return `<tr>
+   <td><a class="t" data-go="admin/offer/${o.id}">#${o.id}</a></td>
+   <td><a class="t" style="font-weight:400;font-size:13px" data-go="admin/offer/${o.id}">${esc(p.name)}</a><div class="ra"><a data-go="admin/offer/${o.id}">View</a> | <a class="del" data-del="${o.id}">Delete</a></div></td>
+   <td>${esc(o.name)}<br><span style="color:#646970">${esc(o.email)}</span></td>
+   <td>${gbp(p.price)}</td><td><b>${gbp(o.amount)}</b><br><span style="color:#646970;font-size:12px">${Math.round(o.amount/p.price*100)}% of list</span></td>
+   <td>${o.counter?gbp(o.counter.amount):'—'}</td>
+   <td><span class="st ${o.status}">${STL[o.status]}</span></td><td>${cdown(o)}</td>
+   <td style="color:#646970;font-size:12px">${fmtT(o.created)}</td>
+   <td><button class="wpbtn grn" data-accept="${o.id}" ${pend?'':'disabled'}>Accept</button> <button class="wpbtn sec" data-counter="${o.id}" ${pend?'':'disabled'}>Counter</button> <button class="wpbtn red" data-reject="${o.id}" ${pend?'':'disabled'}>Reject</button></td></tr>`}).join(''):`<tr><td colspan="10" style="padding:20px">No offers found.</td></tr>`}
+  </tbody></table>
+  <p class="desc-s" style="margin-top:10px">Pending offers and counter offers expire automatically after the validity period set in <a style="color:#2271b1;cursor:pointer" data-go="admin/settings">Settings</a> (currently ${S.settings.offerMins} / ${S.settings.counterMins} min). Use “⏩ +5 min” in the POC bar to see expiry.</p>`;
+}
+function offerDetail(id){
+  const o=S.offers.find(x=>x.id==id); if(!o) return `<h1>Offer not found</h1><a class="wpbtn" data-go="admin/offers">Back to offers</a>`;
+  const p=P(o.pid);const pend=o.status==='pending';
+  return `<h1>Offer #${o.id} <span class="st ${o.status}" style="font-size:13px">${STL[o.status]}</span> <a class="wpbtn sec" data-go="admin/offers">← All offers</a></h1>
+  <div class="cols"><div>
+   <div class="postbox"><h2>Offer details</h2><div class="inside" style="display:flex;gap:16px"><img src="${p.img}" style="width:150px;height:90px;object-fit:contain;border:1px solid #f0f0f1"><dl class="kv" style="flex:1">
+    <dt>Product</dt><dd><a style="color:#2271b1;cursor:pointer" data-go="product/${p.id}">${esc(p.name)}</a> (SKU ${p.sku})</dd>
+    <dt>List price</dt><dd>${gbp(p.price)}</dd><dt>Offered price</dt><dd><b>${gbp(o.amount)}</b> (${gbp(o.amount-p.price)})</dd>
+    ${o.counter?`<dt>Counter offer</dt><dd><b>${gbp(o.counter.amount)}</b>${o.counter.msg?` – “${esc(o.counter.msg)}”`:''}</dd>`:''}
+    <dt>Submitted</dt><dd>${fmtT(o.created)}</dd><dt>Valid until</dt><dd>${fmtT(o.expires)} ${(o.status==='pending'||o.status==='countered')?'· '+cdown(o)+' left':''}</dd></dl></div></div>
+   <div class="postbox"><h2>Customer</h2><div class="inside"><dl class="kv"><dt>Name</dt><dd>${esc(o.name)}</dd><dt>Email</dt><dd><a style="color:#2271b1">${esc(o.email)}</a></dd><dt>Account</dt><dd>Guest (no account)</dd><dt>Message</dt><dd>${o.msg?esc(o.msg):'<i style="color:#646970">No message</i>'}</dd></dl></div></div>
+  </div><div>
+   <div class="postbox"><h2>Actions</h2><div class="inside" style="display:flex;flex-direction:column;gap:8px">
+    ${pend?`<button class="wpbtn grn" data-accept="${o.id}">Accept offer</button><button class="wpbtn sec" data-counter="${o.id}">Send counter offer</button><button class="wpbtn red" data-reject="${o.id}">Reject offer</button>`:`<p style="margin:0;color:#646970">No further actions – offer is ${STL[o.status].toLowerCase()}.</p>`}
+    <hr style="border:0;border-top:1px solid #f0f0f1;width:100%"><a style="color:#b32d2e;cursor:pointer" data-del="${o.id}">Delete permanently</a></div></div>
+   <div class="postbox"><h2>History</h2><div class="inside"><ul class="timeline">${o.history.slice().reverse().map(h=>`<li>${esc(h.txt)}<small>${fmtT(h.t)}</small></li>`).join('')}</ul></div></div>
+  </div></div>`;
+}
+let stab='general';
+function settingsPage(){
+  const s=S.settings;const opt=(v,cur)=>[['cart','Add to Cart only'],['offer','Make an Offer only'],['both','Both (Add to Cart + Make an Offer)']].map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${l}</option>`).join('');
+  const chk=(k,l,d)=>`<label style="display:block;margin-bottom:8px"><input type="checkbox" data-n="${k}" ${s.notify[k]?'checked':''}> ${l}</label>`;
+  const tabs=`<nav class="nav-tab-wrapper">${[['general','General'],['display','Button display'],['emails','Email notifications']].map(([k,l])=>`<a class="nav-tab ${stab===k?'on':''}" data-stab="${k}">${l}</a>`).join('')}</nav>`;
+  let inner='';
+  if(stab==='general') inner=`<table class="form-table">
+   <tr><th>Enable Make an Offer</th><td><label><input type="checkbox" id="s_en" ${s.enabled?'checked':''}> Allow customers to submit offers</label><p class="desc-s">When off, all products show the standard Add to Cart button.</p></td></tr>
+   <tr><th>Offer validity (minutes)</th><td><input type="number" id="s_om" min="1" value="${s.offerMins}" style="width:90px"><p class="desc-s">How long a customer's offer stays open for the team to respond. Default 10.</p></td></tr>
+   <tr><th>Counter offer validity (minutes)</th><td><input type="number" id="s_cm" min="1" value="${s.counterMins}" style="width:90px"><p class="desc-s">How long the customer has to accept a counter offer. Default 10.</p></td></tr>
+   <tr><th>Button label</th><td><input type="text" id="s_lbl" value="${esc(s.label)}"></td></tr>
+   <tr><th>Minimum offer</th><td><span class="lock">None – any offer above £0 is accepted for review.</span></td></tr>
+   <tr><th>Out-of-stock products</th><td><label><input type="checkbox" id="s_oos" ${s.oos?'checked':''}> Allow offers on sold-out items</label></td></tr>
+   <tr><th>Payment instructions</th><td><textarea id="s_pay">${esc(s.paymentNote)}</textarea><p class="desc-s">Included in acceptance emails. Accepted offers do not go through WooCommerce checkout.</p></td></tr></table>`;
+  if(stab==='display') inner=`<p>Choose which purchase button appears for each Airsoft Guns category. Age verification and purchasing for all other products are unaffected.</p>
+   <table class="mini"><tr><th>Category</th><th>Button display</th></tr>${Object.entries(CATS).map(([k,c])=>`<tr><td>${c.name}</td><td>${c.excluded?'<span class="lock">🔒 Add to Cart only – pistols are excluded from offers</span>':`<select data-mode="${k}">${opt(k,s.modes[k])}</select>`}</td></tr>`).join('')}</table>
+   <h3 style="margin-top:24px;font-size:14px">Product overrides</h3><p class="desc-s" style="margin-bottom:10px">Optional – set a different option for an individual product.</p>
+   <table class="mini"><tr><th>Product</th><th>Button display</th></tr>${PRODUCTS.filter(p=>!CATS[p.cat].excluded).map(p=>`<tr><td>${esc(p.name)}${p.sold?' <span class="lock">(sold out)</span>':''}</td><td><select data-ovr="${p.id}"><option value="">Inherit from category</option>${opt(p.id,s.overrides[p.id]||'x')}</select></td></tr>`).join('')}</table>`;
+  if(stab==='emails') inner=`<table class="form-table">
+   <tr><th>Admin notification email</th><td><input type="email" id="s_ae" value="${esc(s.adminEmail)}" style="width:300px"><p class="desc-s">Comma-separate multiple addresses.</p></td></tr>
+   <tr><th>Admin notifications</th><td>${chk('adminNew','New offer received')}${chk('adminCounterAccepted','Customer accepted a counter offer')}</td></tr>
+   <tr><th>Customer notifications</th><td>${chk('custReceived','Offer received confirmation')}${chk('custAccepted','Offer accepted')}${chk('custRejected','Offer rejected')}${chk('custCountered','Counter offer (with Accept button)')}${chk('custExpired','Offer expired')}</td></tr></table>`;
+  return `<h1>Make an Offer – Settings</h1><div id="savedMsg"></div>${tabs}${inner}<p style="margin-top:20px"><button class="wpbtn" id="saveSettings">Save changes</button></p>`;
+}
+function readSettings(){
+  const s=S.settings;const g=id=>document.getElementById(id);
+  if(g('s_en')){s.enabled=g('s_en').checked;s.offerMins=Math.max(1,parseInt(g('s_om').value)||10);s.counterMins=Math.max(1,parseInt(g('s_cm').value)||10);s.label=g('s_lbl').value.trim()||'Make an Offer';s.oos=g('s_oos').checked;s.paymentNote=g('s_pay').value.trim()}
+  document.querySelectorAll('[data-mode]').forEach(x=>s.modes[x.dataset.mode]=x.value);
+  document.querySelectorAll('[data-ovr]').forEach(x=>{if(x.value)s.overrides[x.dataset.ovr]=x.value;else delete s.overrides[x.dataset.ovr]});
+  if(g('s_ae')){s.adminEmail=g('s_ae').value.trim()||s.adminEmail;document.querySelectorAll('[data-n]').forEach(x=>s.notify[x.dataset.n]=x.checked)}
+}
+function counterModal(id){
+  const o=S.offers.find(x=>x.id==id);const p=P(o.pid);
+  layer(`<div class="wpmodal"><h2>Counter offer #${o.id}</h2><div class="b"><p style="margin-top:0">${esc(p.name)}<br>List ${gbp(p.price)} · Customer offered <b>${gbp(o.amount)}</b></p>
+   <label>Counter offer amount (£)</label><input id="c_amt" type="number" step="0.01" value="${Math.round((o.amount+p.price)/2)}"><div id="c_err" style="color:#b32d2e;font-size:12px"></div>
+   <label>Message to customer (optional)</label><textarea id="c_msg" rows="3" placeholder="e.g. Best we can do on this one."></textarea>
+   <p class="desc-s">Customer will have ${S.settings.counterMins} minutes to accept.</p></div>
+   <div class="f"><button class="wpbtn sec" data-close>Cancel</button><button class="wpbtn" id="c_send">Send counter offer</button></div></div>`);
+  document.getElementById('c_send').onclick=()=>{const a=parseFloat(document.getElementById('c_amt').value);if(!(a>0)){document.getElementById('c_err').textContent='Enter an amount';return}const m=document.getElementById('c_msg').value.trim();closeLayer();act(id,'counter',{amount:Math.round(a*100)/100,msg:m})};
+}
+function rejectModal(id){
+  layer(`<div class="wpmodal"><h2>Reject offer #${id}</h2><div class="b"><label>Reason for customer (optional)</label><textarea id="r_msg" rows="3"></textarea></div><div class="f"><button class="wpbtn sec" data-close>Cancel</button><button class="wpbtn" style="background:#b32d2e;border-color:#b32d2e" id="r_go">Reject &amp; notify customer</button></div></div>`);
+  document.getElementById('r_go').onclick=()=>{const r=document.getElementById('r_msg').value.trim();closeLayer();act(id,'reject',{reason:r})};
+}
+function confirmModal(title,text,btn,fn){
+  layer(`<div class="wpmodal"><h2>${title}</h2><div class="b">${text}</div><div class="f"><button class="wpbtn sec" data-close>Cancel</button><button class="wpbtn" id="cf_go">${btn}</button></div></div>`);
+  document.getElementById('cf_go').onclick=()=>{closeLayer();fn()};
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-go],[data-offer],[data-cart],[data-age],[data-close],[data-accept],[data-reject],[data-counter],[data-del],[data-filter],[data-stab],[data-thumb],[data-accept-counter],[data-decline-counter],#saveSettings');
+  if(!t) return; const d=t.dataset;
+  if(d.go!==undefined){if(d.go==='admin/offers'&&route==='admin/offers')filter='all';closeLayer();go(d.go);return}
+  if(d.offer){offerForm(P(d.offer));return}
+  if(d.cart){toast('Added to cart (standard WooCommerce flow – unchanged)');return}
+  if(d.age){if(d.age==='y'){S.ageOk=true;save();closeLayer()}else{toast('You must be 18+ to enter this site')}return}
+  if(d.close!==undefined){closeLayer();if(route.startsWith('product'))render();return}
+  if(d.accept){const o=S.offers.find(x=>x.id==d.accept);confirmModal('Accept offer #'+o.id,`Accept <b>${gbp(o.amount)}</b> from ${esc(o.name)}? The customer will be emailed with payment instructions.`,'Accept offer',()=>act(d.accept,'accept'));return}
+  if(d.reject){rejectModal(d.reject);return}
+  if(d.counter){counterModal(d.counter);return}
+  if(d.del){confirmModal('Delete offer #'+d.del,'This offer will be permanently deleted. No email is sent to the customer.','Delete',()=>{act(d.del,'delete');if(route.startsWith('admin/offer/'))go('admin/offers')});return}
+  if(d.filter){filter=d.filter;render();return}
+  if(d.stab){readSettings();stab=d.stab;render();return}
+  if(d.thumb){document.getElementById('mainimg').src=d.thumb;document.querySelectorAll('[data-thumb]').forEach(x=>x.classList.toggle('on',x===t));return}
+  if(d.acceptCounter){const o=S.offers.find(x=>x.id==d.acceptCounter);
+    if(o&&o.status==='countered'&&now()<=o.expires){o.status='counter_accepted';log(o,`Customer accepted counter offer of ${gbp(o.counter.amount)}`);sendCounterAccepted(o);save()}
+    go('counter/'+d.acceptCounter);return}
+  if(d.declineCounter){const o=S.offers.find(x=>x.id==d.declineCounter);
+    if(o&&o.status==='countered'&&now()<=o.expires){o.status='rejected';log(o,'Customer declined counter offer');save()}
+    go('counter/'+d.declineCounter+'/declined');return}
+  if(t.id==='saveSettings'){readSettings();save();render();document.getElementById('savedMsg').innerHTML='<div class="notice"><p style="margin:0"><b>Settings saved.</b> Changes are live on the storefront.</p></div>';return}
+});
+document.getElementById('ff').onclick=()=>{S.offset+=5*MIN;save();expireTick();tick();toast('Demo clock moved forward 5 minutes')};
+document.getElementById('reset').onclick=()=>{try{localStorage.removeItem('neo_offer_poc')}catch(e){}S=defaults();filter='all';closeLayer();go('category')};
+
+function tick(){
+  document.getElementById('clock').textContent='Demo time '+new Date(now()).toLocaleTimeString('en-GB')+(S.offset?` (+${Math.round(S.offset/MIN)} min)`:'');
+  document.querySelectorAll('[data-exp]').forEach(el=>{const r=+el.dataset.exp-now();if(r<=0){el.textContent='expired';return}const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);el.textContent=`${m}:${String(s).padStart(2,'0')}`;el.classList.toggle('low',r<2*MIN)});
+}
+setInterval(()=>{expireTick();tick()},1000);
+render();tick();
+</script>
+</body>
+</html>
